@@ -1,0 +1,17 @@
+class Solution {
+    fun productExceptSelf(nums: IntArray): IntArray {
+        val res = IntArray(nums.size){1}
+        var prefix = 1
+        for(i in 0 until nums.size){
+            res[i]=prefix
+            prefix = prefix * nums[i]
+        }
+        var postfix = 1
+        for(i in nums.size -1 downTo 0){
+            res[i]=res[i] * postfix
+            postfix = postfix * nums[i]
+        }
+
+        return res
+    }
+}
